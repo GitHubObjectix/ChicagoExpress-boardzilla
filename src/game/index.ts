@@ -577,8 +577,7 @@ export default createGame(ChicagoExpressPlayer, ChicagoExpressGame, game => {
     () => {
       // start balance is 120$ and is divided equally among all players
       game.players.forEach(player => { game.transferMoney(120 / game.players.length, bank, player.my(PlayerTableau)!) })
-      // TODO! select the players who starts the game
-      game.players[0].setCurrent();
+      game.players[Math.floor(game.random() * game.players.length)].setCurrent();
 
       game.railwayCompanies.slice(1).forEach((company) => {
         const train = company.first('trains')!.first(`${company.name}-train`)! as Train;
