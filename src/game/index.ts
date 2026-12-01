@@ -213,7 +213,10 @@ export class ChicagoExpressGame extends Game<ChicagoExpressGame, ChicagoExpressP
     // by intention the next 3 loops are not combined (-> led to a server error for some reason)
     ChicagoExpressSetup.cities.forEach((field) => {
       const hexField = map.first(HexagonalField, `hex-${field[0]}-${field[1]}`);
-      if (hexField != undefined && hexField.has(Piece, (piece) => piece.name.endsWith('-train')) && !hexField.first('house-space')!.has(House, 'house'))
+      if (hexField != undefined &&
+        !(hexField.row == ChicagoExpressSetup.Chicago[0] && hexField.column == ChicagoExpressSetup.Chicago[1]) &&
+        hexField.has(Piece, (piece) => piece.name.endsWith('-train')) &&
+        !hexField.first('house-space')!.has(House, 'house'))
         selectableFields.push(hexField);
     });
 
