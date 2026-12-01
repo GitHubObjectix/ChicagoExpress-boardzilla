@@ -676,8 +676,7 @@ export default createGame(ChicagoExpressPlayer, ChicagoExpressGame, game => {
                                     }
                                   }
                             }
-                          ],
-                          else: Do.break
+                          ]
                         })
                       ]
                     }),
